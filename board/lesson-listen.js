@@ -136,10 +136,12 @@ function place(){
 
 function setMode(mode,o={}){
   if(mode===L.mode&&!o.init){ paint(); return; }
-  const prev=L.mode; L.mode=mode;
+  const prev=L.mode;
+  // leave Watch before L.mode changes: our own click listener must not take this Read click for the reader leaving Listen
+  if(mode==='listen'&&root.classList.contains('lv-watch')){ const r=document.querySelector('.lv-modes [data-mode="read"]'); if(r)r.click(); }
+  L.mode=mode;
   if(mode==='listen'){
     if(!o.init)L.readY=window.scrollY;
-    if(root.classList.contains('lv-watch')){ const r=document.querySelector('.lv-modes [data-mode="read"]'); if(r)r.click(); }
     root.classList.add('ll-listen'); L.panel.hidden=false;
     L.held=0; L.progUntil=Date.now()+600; window.scrollTo(0,0); requestAnimationFrame(()=>follow(true));
   } else {

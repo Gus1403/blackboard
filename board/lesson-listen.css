@@ -32,5 +32,7 @@ html.slate .ll-bar{background:rgba(14,16,15,.94)}
   .ll-tx{font-size:18px}
   .ll-head .lv-modes{width:100%}.ll-head .lv-modes button{flex:1;justify-content:center}
 }
+/* a phone: as in Watch, the text and its Contents are hidden, so the top bar keeps room for the view switch and search */
+@media (max-width:560px){html.ll-listen #topbar #tocbtn{display:none}}
 @media (prefers-reduced-motion:reduce){.ll-s,.ll-b,.ll-rate{transition:none}}
 @media print{#llpanel{display:none!important}html.ll-listen main#main{display:block!important}}
